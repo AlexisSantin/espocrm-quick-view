@@ -28,13 +28,15 @@ const LIST_CLASS = 'quick-view-rows';
 /** Set on a row under the pointer: "1" when a click on it opens the quick view. */
 const ROW_ATTRIBUTE = 'data-quick-view';
 
-/** The user preference: a click on the name opens the quick view. */
+/** The user preference: a click on the name opens the quick view in lists too. */
 const PREFERENCE = 'quickViewOnNameClick';
 
 /**
  * Opens the quick view of a row in one click, in record lists and in the lists of panels
- * (relationships, activities, history): a click on the free space of the row opens it and, if
- * the user chose so in their preferences, a click on the name too.
+ * (relationships, activities, history): a click on the free space of the row opens it. A click
+ * on the name opens it too in the panels of a record, where the full record would take the user
+ * away from the record they are on; in other lists, only if the user chose so in their
+ * preferences.
  *
  * Links, buttons, checkboxes, the row menu and fields being edited keep their own behaviour; a
  * click that another handler has already taken (inline editing of a cell) is left to it. It
@@ -233,7 +235,7 @@ class QuickOpen {
             !link ||
             e.button !== 0 ||
             e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
-            !this.view.getPreferences().get(PREFERENCE)
+            !this.opensOnName()
         ) {
             return;
         }
@@ -248,6 +250,25 @@ class QuickOpen {
         e.stopPropagation();
 
         this.open(row.getAttribute('data-id'));
+    }
+
+    /**
+     * Whether a click on a name opens the quick view: always in the panels of a record (Activities,
+     * History, Tasks, relationships), in the full record as in a quick view; elsewhere, as the
+     * user chose.
+     *
+     * @private
+     * @return {boolean}
+     */
+    opensOnName() {
+        const parent = typeof this.view.getParentView === 'function' ? this.view.getParentView() : null;
+
+        // Side and bottom panels take their name from their definition; a list view has none.
+        if (parent && typeof parent.panelName === 'string' && parent.panelName !== '') {
+            return true;
+        }
+
+        return !!this.view.getPreferences().get(PREFERENCE);
     }
 
     /**

@@ -14,7 +14,8 @@ In EspoCRM, the quick view of a record is three clicks away: the small arrow at 
 ### One click to open the quick view
 
 - **Click the row.** A click on the free space of a row opens its quick view, in record lists and in the lists of panels: relationships, Activities, History, also inside a quick view. Links, buttons, the checkbox and the row menu keep their own behaviour, and selecting text in a row does not open anything.
-- **Or click the name itself.** In **Preferences → User Interface**, tick **Open the quick view when clicking a name**. A click on a name then opens the quick view instead of the full record. Ctrl+click (Cmd+click on a Mac) and middle click still open the full record in a new tab, and the quick view has its **Full Form** button. Each user chooses for themselves; the option is off by default.
+- **Click a name in the panels of a record.** In Activities, History, Tasks and the relationship panels, a click on a name opens the quick view too: on the full record, and inside a quick view, where it opens on top. Ctrl+click (Cmd+click on a Mac) and middle click still open the full record in a new tab, and the quick view has its **Full Form** button.
+- **In lists, your choice.** In a list of records, a click on a name opens the full record, as usual. To open the quick view instead, tick **Open the quick view when clicking a name in lists** in **Preferences → User Interface**. Each user chooses for themselves; the option is off by default.
 
 While the quick view is open as a side panel, the row you opened stays sharp above the blurred page and joins the panel like a tab, so you see at a glance which record you are looking at. It follows the **Previous** and **Next** buttons and steps aside when another dialog opens on top. With a centered dialog or on a narrow screen, the quick view opens as usual, without the tab.
 
