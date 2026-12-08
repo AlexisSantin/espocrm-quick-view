@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "quickViewOnNameClick": "Ouvrir l'aperçu en cliquant sur un nom"
+    },
+    "tooltips": {
+        "quickViewOnNameClick": "Dans les listes et les panneaux, cliquer sur le nom d'un enregistrement ouvre son aperçu au lieu de la fiche complète. Ctrl+clic (Cmd+clic sur Mac) ou un clic molette ouvre toujours la fiche complète dans un nouvel onglet."
+    }
+}

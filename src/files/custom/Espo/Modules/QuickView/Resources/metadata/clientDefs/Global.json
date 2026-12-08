@@ -1,0 +1,6 @@
+{
+    "viewSetupHandlers": {
+        "record/detail": ["__APPEND__", "quick-view:handlers/record-detail"],
+        "record/list": ["__APPEND__", "quick-view:handlers/record-list"]
+    }
+}

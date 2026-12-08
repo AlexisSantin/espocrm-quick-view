@@ -1,0 +1,11 @@
+{
+    "module": "QuickView",
+    "name": "Quick View",
+    "description": "Opens the quick view of a record with one click on its row (or, if you choose so, on its name); the opened row joins the side panel like a tab. The quick view shows the panels of the full record: activities, history, tasks, stream and relationships, the relationships in tabs.",
+    "author": "Alexis SANTIN",
+    "bundled": true,
+    "acceptableVersions": [
+        ">=10.0.3"
+    ],
+    "scripts": []
+}
