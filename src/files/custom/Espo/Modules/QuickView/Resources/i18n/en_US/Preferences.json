@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "quickViewOnNameClick": "Open the quick view when clicking a name"
+    },
+    "tooltips": {
+        "quickViewOnNameClick": "In lists and panels, clicking the name of a record opens its quick view instead of the full record. Ctrl+click (Cmd+click on a Mac) or a middle click still opens the full record in a new tab."
+    }
+}

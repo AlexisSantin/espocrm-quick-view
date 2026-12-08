@@ -1,0 +1,34 @@
+/*
+ * This file is part of Quick View for EspoCRM.
+ * Copyright (C) 2026 Alexis SANTIN
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/* A row whose free space opens the quick view. */
+.quick-view-rows .list-row[data-quick-view="1"] {
+    cursor: pointer;
+}
+
+/*
+ * The opened row, joined to the quick view panel as a tab: it shows through the blur in the
+ * colour of the panel's edge, with no line across it.
+ */
+.list-row.quick-view-joined,
+.list-row.quick-view-joined > td {
+    background-color: var(--quick-view-tab-color) !important;
+    border-color: var(--quick-view-tab-color) !important;
+    box-shadow: none !important;
+}
+
+/* The tab's shadow on the blurred page, and the curves joining it to the panel's edge. */
+.quick-view-tab-shadow,
+.quick-view-tab-fillet {
+    position: fixed;
+    pointer-events: none;
+}
+
+.quick-view-tab-shadow {
+    box-shadow:
+        0 10px 24px -6px rgba(10, 12, 20, 0.34),
+        0 2px 6px -1px rgba(10, 12, 20, 0.16);
+}

@@ -1,0 +1,9 @@
+{
+    "fields": {
+        "quickViewOnNameClick": {
+            "type": "bool",
+            "default": false,
+            "tooltip": true
+        }
+    }
+}
