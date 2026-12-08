@@ -1,8 +1,8 @@
 {
     "fields": {
-        "quickViewOnNameClick": "Open the quick view when clicking a name"
+        "quickViewOnNameClick": "Open the quick view when clicking a name in lists"
     },
     "tooltips": {
-        "quickViewOnNameClick": "In lists and panels, clicking the name of a record opens its quick view instead of the full record. Ctrl+click (Cmd+click on a Mac) or a middle click still opens the full record in a new tab."
+        "quickViewOnNameClick": "In the panels of a record (Activities, History, relationships), clicking the name of a record always opens its quick view. Tick this option to do the same in lists of records, instead of opening the full record. Ctrl+click (Cmd+click on a Mac) or a middle click still opens the full record in a new tab."
     }
 }

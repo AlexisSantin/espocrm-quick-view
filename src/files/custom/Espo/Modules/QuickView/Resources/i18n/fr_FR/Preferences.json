@@ -1,8 +1,8 @@
 {
     "fields": {
-        "quickViewOnNameClick": "Ouvrir l'aperçu en cliquant sur un nom"
+        "quickViewOnNameClick": "Ouvrir l'aperçu en cliquant sur un nom dans les listes"
     },
     "tooltips": {
-        "quickViewOnNameClick": "Dans les listes et les panneaux, cliquer sur le nom d'un enregistrement ouvre son aperçu au lieu de la fiche complète. Ctrl+clic (Cmd+clic sur Mac) ou un clic molette ouvre toujours la fiche complète dans un nouvel onglet."
+        "quickViewOnNameClick": "Dans les panneaux d'une fiche (Activités, Historique, relations), cliquer sur le nom d'un enregistrement ouvre toujours son aperçu. Cochez cette option pour faire de même dans les listes d'enregistrements, au lieu d'ouvrir la fiche complète. Ctrl+clic (Cmd+clic sur Mac) ou un clic molette ouvre toujours la fiche complète dans un nouvel onglet."
     }
 }

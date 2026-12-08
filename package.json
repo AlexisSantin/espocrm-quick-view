@@ -1,6 +1,6 @@
 {
   "name": "espocrm-ext-quick-view",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Quick View: open the quick view of a record in one click, and see the panels of the full record (activities, history, stream, relationships) inside it.",
   "scripts": {
     "copy": "node build --copy",
