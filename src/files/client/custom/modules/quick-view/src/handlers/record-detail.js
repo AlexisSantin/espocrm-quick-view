@@ -19,7 +19,9 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  ************************************************************************/
 
+import Backbone from 'backbone';
 import {tabbedLayout} from 'quick-view:helpers/bottom-tabs';
+import {reopenOnCurrentPageLink} from 'quick-view:helpers/page-link';
 
 /** The record type EspoCRM gives to the record of a quick view. */
 const QUICK_VIEW_TYPE = 'detailSmall';
@@ -35,6 +37,9 @@ const FULL_TYPE = 'detail';
  * EspoCRM's own panel views are used, so access rights, buttons and dynamic logic are theirs.
  * The fields keep the quick view's own layout. If anything fails, the quick view stays as
  * EspoCRM made it.
+ *
+ * A link to the page under the quick view (the parent of a call opened from its History) opens
+ * that page again, closing the quick views, instead of doing nothing.
  */
 export default class QuickViewRecordDetailHandler {
 
@@ -49,6 +54,16 @@ export default class QuickViewRecordDetailHandler {
      * Never rejects: EspoCRM waits for this handler before showing the record.
      */
     async process() {
+        try {
+            if (this.view.type === QUICK_VIEW_TYPE) {
+                // Routing the current address again: the quick views close on it, as on any
+                // other link, and a page with unsaved changes still asks first.
+                reopenOnCurrentPageLink(this.view, () => Backbone.history.loadUrl());
+            }
+        } catch (e) {
+            console.warn('Quick View: links to the current page keep their usual behaviour.', e);
+        }
+
         try {
             await this.apply();
         } catch (e) {
