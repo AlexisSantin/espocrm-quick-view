@@ -1,7 +1,7 @@
 {
     "module": "QuickView",
     "name": "Quick View",
-    "description": "Opens the quick view of a record with one click on its row, or on its name in the panels of a record (Activities, History, relationships); the opened row joins the side panel like a tab. The quick view shows the panels of the full record: activities, history, tasks, stream and relationships, the relationships in tabs.",
+    "description": "Opens the quick view of a record with one click on its row, or on its name in the panels of a record (Activities, History, relationships); the opened row joins the side panel like a tab. The quick view shows the panels of the full record: activities, history, tasks, stream and relationships, the relationships in tabs. Source code, documentation and issues: https://github.com/AlexisSantin/espocrm-quick-view",
     "author": "Alexis SANTIN",
     "bundled": true,
     "acceptableVersions": [
