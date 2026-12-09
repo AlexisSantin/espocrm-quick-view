@@ -28,7 +28,7 @@ The quick view shows the panels of the full record, laid out as the administrato
 - the side panels next to the fields: Activities, History, Tasks…
 - the bottom panels below the fields: Stream and the relationships, **one tab each**. If the bottom panels of the full record already have tabs, the quick view keeps them as they are.
 
-The fields keep the quick view's own layout (**Detail (Small)** in the Layout Manager). An email, call or meeting opened from the History panel of a quick view opens on top of it; closing it brings you back.
+The fields keep the quick view's own layout (**Detail (Small)** in the Layout Manager). An email, call or meeting opened from the History panel of a quick view opens on top of it; closing it brings you back. A link to the page under the quick view, such as the parent of a call opened from that parent's History, closes the quick views and shows the page again, like any other link.
 
 ## Access rights
 
