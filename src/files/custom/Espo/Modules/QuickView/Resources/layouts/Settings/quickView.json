@@ -1,0 +1,34 @@
+[
+    {
+        "rows": [
+            [
+                {
+                    "name": "quickViewEnabled"
+                },
+                false
+            ]
+        ]
+    },
+    {
+        "name": "quickViewOptions",
+        "label": "Quick View options",
+        "rows": [
+            [
+                {
+                    "name": "quickViewRowClick"
+                },
+                {
+                    "name": "quickViewRowClickUserEditable"
+                }
+            ],
+            [
+                {
+                    "name": "quickViewOnNameClick"
+                },
+                {
+                    "name": "quickViewOnNameClickUserEditable"
+                }
+            ]
+        ]
+    }
+]

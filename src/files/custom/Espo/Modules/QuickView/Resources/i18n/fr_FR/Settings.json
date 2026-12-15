@@ -1,0 +1,19 @@
+{
+    "labels": {
+        "Quick View options": "Options"
+    },
+    "fields": {
+        "quickViewEnabled": "Activer Quick View",
+        "quickViewRowClick": "Ouvrir l'aperçu en cliquant sur une ligne",
+        "quickViewRowClickUserEditable": "Modifiable par les utilisateurs",
+        "quickViewOnNameClick": "Ouvrir l'aperçu en cliquant sur un nom dans les listes",
+        "quickViewOnNameClickUserEditable": "Modifiable par les utilisateurs"
+    },
+    "tooltips": {
+        "quickViewEnabled": "Désactivé, les listes, les noms et les aperçus fonctionnent comme dans EspoCRM, et les options de Quick View disparaissent des Préférences des utilisateurs.",
+        "quickViewRowClick": "Un clic sur l'espace libre d'une ligne ouvre l'aperçu de son enregistrement, dans les listes et dans les panneaux d'une fiche. Cette valeur s'applique à chaque utilisateur qui n'en a pas choisi une autre.",
+        "quickViewRowClickUserEditable": "Affiche l'option dans les Préférences de chaque utilisateur (Interface utilisateur). Un utilisateur qui n'a rien choisi suit votre valeur, même quand vous la changez. Décoché, votre valeur s'applique à tout le monde.",
+        "quickViewOnNameClick": "Dans les listes d'enregistrements, un clic sur un nom ouvre son aperçu au lieu de la fiche complète. Dans les panneaux d'une fiche, un nom ouvre toujours l'aperçu. Cette valeur s'applique à chaque utilisateur qui n'en a pas choisi une autre.",
+        "quickViewOnNameClickUserEditable": "Affiche l'option dans les Préférences de chaque utilisateur (Interface utilisateur). Un utilisateur qui n'a rien choisi suit votre valeur, même quand vous la changez. Décoché, votre valeur s'applique à tout le monde."
+    }
+}

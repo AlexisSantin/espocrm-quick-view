@@ -1,0 +1,93 @@
+<?php
+/************************************************************************
+ * This file is part of Quick View for EspoCRM.
+ *
+ * Copyright (C) 2026 Alexis SANTIN
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ ************************************************************************/
+
+use Espo\Core\Container;
+use Espo\Core\InjectableFactory;
+use Espo\Core\Utils\Config;
+use Espo\Core\Utils\Config\ConfigWriter;
+use Espo\ORM\EntityManager;
+
+/**
+ * Writes the settings of Quick View the first time; an upgrade keeps the administrator's choices.
+ *
+ * That first time, every user also starts following the administrator's value of "Open the quick
+ * view when clicking a name in lists". Up to 0.2, the preference was stored unticked for every
+ * user whose preferences were created after the installation, which cannot be told apart from a
+ * choice; since unticked was the only default, these users had not chosen otherwise.
+ */
+class AfterInstall
+{
+    private const SETTINGS = [
+        'quickViewEnabled' => true,
+        'quickViewRowClick' => true,
+        'quickViewRowClickUserEditable' => true,
+        'quickViewOnNameClick' => false,
+        'quickViewOnNameClickUserEditable' => true,
+    ];
+
+    private const NAME_CLICK = 'quickViewOnNameClick';
+
+    public function run(Container $container): void
+    {
+        $config = $container->getByClass(Config::class);
+        $configWriter = $container->getByClass(InjectableFactory::class)->create(ConfigWriter::class);
+
+        // Written below: present from the first installation of 0.3 on.
+        $isFirst = !$config->has(self::NAME_CLICK);
+
+        $values = [];
+
+        foreach (self::SETTINGS as $name => $value) {
+            if (!$config->has($name)) {
+                $values[$name] = $value;
+            }
+        }
+
+        if ($values !== []) {
+            $configWriter->setMultiple($values);
+            $configWriter->save();
+        }
+
+        if ($isFirst) {
+            $this->followAdministrator($container->getByClass(EntityManager::class));
+        }
+    }
+
+    private function followAdministrator(EntityManager $entityManager): void
+    {
+        $users = $entityManager
+            ->getRDBRepository('User')
+            ->select(['id'])
+            ->find();
+
+        foreach ($users as $user) {
+            $preferences = $entityManager->getEntityById('Preferences', $user->getId());
+
+            if (!$preferences || $preferences->get(self::NAME_CLICK) !== false) {
+                continue;
+            }
+
+            $preferences->set(self::NAME_CLICK, null);
+            $entityManager->saveEntity($preferences);
+        }
+    }
+}

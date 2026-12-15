@@ -1,8 +1,13 @@
 {
     "fields": {
+        "quickViewRowClick": {
+            "type": "bool",
+            "view": "quick-view:views/preferences/fields/option",
+            "tooltip": true
+        },
         "quickViewOnNameClick": {
             "type": "bool",
-            "default": false,
+            "view": "quick-view:views/preferences/fields/option",
             "tooltip": true
         }
     }
