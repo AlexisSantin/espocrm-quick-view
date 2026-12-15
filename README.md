@@ -15,7 +15,7 @@ In EspoCRM, the quick view of a record is three clicks away: the small arrow at 
 
 - **Click the row.** A click on the free space of a row opens its quick view, in record lists and in the lists of panels: relationships, Activities, History, also inside a quick view. Links, buttons, the checkbox and the row menu keep their own behaviour, and selecting text in a row does not open anything.
 - **Click a name in the panels of a record.** In Activities, History, Tasks and the relationship panels, a click on a name opens the quick view too: on the full record, and inside a quick view, where it opens on top. Ctrl+click (Cmd+click on a Mac) and middle click still open the full record in a new tab, and the quick view has its **Full Form** button.
-- **In lists, your choice.** In a list of records, a click on a name opens the full record, as usual. To open the quick view instead, tick **Open the quick view when clicking a name in lists** in **Preferences → User Interface**. Each user chooses for themselves; the option is off by default.
+- **In lists, a choice.** In a list of records, a click on a name opens the full record, as usual. The quick view can open instead: see [Settings](#settings).
 
 While the quick view is open as a side panel, the row you opened stays sharp above the blurred page and joins the panel like a tab, so you see at a glance which record you are looking at. It follows the **Previous** and **Next** buttons and steps aside when another dialog opens on top. With a centered dialog or on a narrow screen, the quick view opens as usual, without the tab.
 
@@ -29,6 +29,31 @@ The quick view shows the panels of the full record, laid out as the administrato
 - the bottom panels below the fields: Stream and the relationships, **one tab each**. If the bottom panels of the full record already have tabs, the quick view keeps them as they are.
 
 The fields keep the quick view's own layout (**Detail (Small)** in the Layout Manager). An email, call or meeting opened from the History panel of a quick view opens on top of it; closing it brings you back. A link to the page under the quick view, such as the parent of a call opened from that parent's History, closes the quick views and shows the page again, like any other link.
+
+## Settings
+
+**Administration → Customization → Quick View** turns Quick View on or off and sets its options for everyone. For each option, **Users can change it** decides whether users may choose for themselves.
+
+| Option | Default | Users can change it |
+| --- | --- | --- |
+| Open the quick view when clicking a row | On | Yes |
+| Open the quick view when clicking a name in lists | Off | Yes |
+
+- **Each user, if allowed.** An option users can change shows in their **Preferences → User Interface**. A user who has not chosen follows the administrator's value, even after the administrator changes it; only a different choice is kept.
+- **Not allowed: the same for everyone.** When **Users can change it** is unticked, the option leaves the Preferences and the administrator's value applies to everyone, whatever they had chosen before.
+- **Quick View off.** Lists, names and quick views work as in EspoCRM, and the options leave the Preferences.
+
+The settings are stored under these configuration keys:
+
+| Setting | Key | Default |
+| --- | --- | --- |
+| Enable Quick View | `quickViewEnabled` | `true` |
+| Open the quick view when clicking a row | `quickViewRowClick` | `true` |
+| Users can change it | `quickViewRowClickUserEditable` | `true` |
+| Open the quick view when clicking a name in lists | `quickViewOnNameClick` | `false` |
+| Users can change it | `quickViewOnNameClickUserEditable` | `true` |
+
+Upgrading from 0.2 keeps each user's choice to open the quick view on a name; users who had not ticked it follow the administrator's value. Uninstalling removes these settings.
 
 ## Access rights
 

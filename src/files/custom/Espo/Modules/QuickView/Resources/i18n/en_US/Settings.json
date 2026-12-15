@@ -1,0 +1,19 @@
+{
+    "labels": {
+        "Quick View options": "Options"
+    },
+    "fields": {
+        "quickViewEnabled": "Enable Quick View",
+        "quickViewRowClick": "Open the quick view when clicking a row",
+        "quickViewRowClickUserEditable": "Users can change it",
+        "quickViewOnNameClick": "Open the quick view when clicking a name in lists",
+        "quickViewOnNameClickUserEditable": "Users can change it"
+    },
+    "tooltips": {
+        "quickViewEnabled": "When off, lists, names and quick views work as in EspoCRM, and the Quick View options leave the users' Preferences.",
+        "quickViewRowClick": "A click on the free space of a row opens the quick view of its record, in lists and in the panels of a record. This value applies to every user who has not chosen another one.",
+        "quickViewRowClickUserEditable": "Shows the option in each user's Preferences (User Interface). A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone.",
+        "quickViewOnNameClick": "In lists of records, a click on a name opens its quick view instead of the full record. In the panels of a record, a name always opens the quick view. This value applies to every user who has not chosen another one.",
+        "quickViewOnNameClickUserEditable": "Shows the option in each user's Preferences (User Interface). A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone."
+    }
+}

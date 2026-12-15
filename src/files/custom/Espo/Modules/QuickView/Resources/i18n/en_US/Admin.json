@@ -1,0 +1,11 @@
+{
+    "labels": {
+        "Quick View": "Quick View"
+    },
+    "descriptions": {
+        "quickView": "Turn Quick View on or off, set its options and choose which ones users can change."
+    },
+    "keywords": {
+        "quickView": "quick view,preview,row,click,name,preferences"
+    }
+}

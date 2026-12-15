@@ -1,0 +1,14 @@
+{
+    "customization": {
+        "itemList": [
+            "__APPEND__",
+            {
+                "url": "#Admin/quickView",
+                "label": "Quick View",
+                "iconClass": "fas fa-eye",
+                "description": "quickView",
+                "recordView": "quick-view:views/admin/settings"
+            }
+        ]
+    }
+}

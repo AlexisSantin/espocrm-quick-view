@@ -1,8 +1,10 @@
 {
     "fields": {
+        "quickViewRowClick": "Ouvrir l'aperçu en cliquant sur une ligne",
         "quickViewOnNameClick": "Ouvrir l'aperçu en cliquant sur un nom dans les listes"
     },
     "tooltips": {
-        "quickViewOnNameClick": "Dans les panneaux d'une fiche (Activités, Historique, relations), cliquer sur le nom d'un enregistrement ouvre toujours son aperçu. Cochez cette option pour faire de même dans les listes d'enregistrements, au lieu d'ouvrir la fiche complète. Ctrl+clic (Cmd+clic sur Mac) ou un clic molette ouvre toujours la fiche complète dans un nouvel onglet."
+        "quickViewRowClick": "Un clic sur l'espace libre d'une ligne ouvre l'aperçu de son enregistrement, dans les listes et dans les panneaux d'une fiche. Les liens, les boutons, la case à cocher et le menu de la ligne gardent leur comportement. Tant que vous ne le changez pas, ce réglage suit celui de l'administrateur.",
+        "quickViewOnNameClick": "Dans les panneaux d'une fiche (Activités, Historique, relations), cliquer sur le nom d'un enregistrement ouvre toujours son aperçu. Cochez cette option pour faire de même dans les listes d'enregistrements, au lieu d'ouvrir la fiche complète. Ctrl+clic (Cmd+clic sur Mac) ou un clic molette ouvre toujours la fiche complète dans un nouvel onglet. Tant que vous ne le changez pas, ce réglage suit celui de l'administrateur."
     }
 }

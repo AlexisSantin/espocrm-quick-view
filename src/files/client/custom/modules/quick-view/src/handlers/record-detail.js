@@ -22,6 +22,7 @@
 import Backbone from 'backbone';
 import {tabbedLayout} from 'quick-view:helpers/bottom-tabs';
 import {reopenOnCurrentPageLink} from 'quick-view:helpers/page-link';
+import {isEnabled} from 'quick-view:helpers/options';
 
 /** The record type EspoCRM gives to the record of a quick view. */
 const QUICK_VIEW_TYPE = 'detailSmall';
@@ -40,6 +41,8 @@ const FULL_TYPE = 'detail';
  *
  * A link to the page under the quick view (the parent of a call opened from its History) opens
  * that page again, closing the quick views, instead of doing nothing.
+ *
+ * Nothing changes when Quick View is off.
  */
 export default class QuickViewRecordDetailHandler {
 
@@ -54,6 +57,14 @@ export default class QuickViewRecordDetailHandler {
      * Never rejects: EspoCRM waits for this handler before showing the record.
      */
     async process() {
+        try {
+            if (!isEnabled(this.view.getConfig())) {
+                return;
+            }
+        } catch (e) {
+            return;
+        }
+
         try {
             if (this.view.type === QUICK_VIEW_TYPE) {
                 // Routing the current address again: the quick views close on it, as on any

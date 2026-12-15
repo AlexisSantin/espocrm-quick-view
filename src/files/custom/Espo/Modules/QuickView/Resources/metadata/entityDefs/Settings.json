@@ -1,0 +1,29 @@
+{
+    "fields": {
+        "quickViewEnabled": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "quickViewRowClick": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "quickViewRowClickUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "quickViewOnNameClick": {
+            "type": "bool",
+            "default": false,
+            "tooltip": true
+        },
+        "quickViewOnNameClickUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        }
+    }
+}
