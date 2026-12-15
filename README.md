@@ -53,7 +53,7 @@ The settings are stored under these configuration keys:
 | Open the quick view when clicking a name in lists | `quickViewOnNameClick` | `false` |
 | Users can change it | `quickViewOnNameClickUserEditable` | `true` |
 
-Upgrading from 0.2 keeps each user's choice to open the quick view on a name; users who had not ticked it follow the administrator's value. Uninstalling removes these settings.
+Upgrading from 0.2 keeps each user's choice to open the quick view on a name; users who had not ticked it follow the administrator's value. Uninstalling removes these settings; the users' own choices stay and apply again after a reinstallation.
 
 ## Access rights
 

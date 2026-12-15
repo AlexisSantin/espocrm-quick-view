@@ -29,10 +29,12 @@ use Espo\ORM\EntityManager;
 /**
  * Writes the settings of Quick View the first time; an upgrade keeps the administrator's choices.
  *
- * That first time, every user also starts following the administrator's value of "Open the quick
- * view when clicking a name in lists". Up to 0.2, the preference was stored unticked for every
- * user whose preferences were created after the installation, which cannot be told apart from a
- * choice; since unticked was the only default, these users had not chosen otherwise.
+ * On the upgrade from 0.2, every user also starts following the administrator's value of "Open
+ * the quick view when clicking a name in lists". Up to 0.2, the preference was stored unticked
+ * for every user whose preferences were created after the installation, which cannot be told
+ * apart from a choice; since unticked was the only default, these users had not chosen otherwise.
+ * A new installation, a reinstallation after an uninstall included, leaves the stored choices as
+ * they are: from 0.3 on, a stored value is a choice.
  */
 class AfterInstall
 {
@@ -46,13 +48,16 @@ class AfterInstall
 
     private const NAME_CLICK = 'quickViewOnNameClick';
 
-    public function run(Container $container): void
+    /**
+     * @param array{isUpgrade?: bool} $params
+     */
+    public function run(Container $container, array $params = []): void
     {
         $config = $container->getByClass(Config::class);
         $configWriter = $container->getByClass(InjectableFactory::class)->create(ConfigWriter::class);
 
-        // Written below: present from the first installation of 0.3 on.
-        $isFirst = !$config->has(self::NAME_CLICK);
+        // Installed over 0.2: an upgrade, and the settings (written below from 0.3 on) are missing.
+        $isUpgradeFrom02 = ($params['isUpgrade'] ?? false) === true && !$config->has(self::NAME_CLICK);
 
         $values = [];
 
@@ -67,7 +72,7 @@ class AfterInstall
             $configWriter->save();
         }
 
-        if ($isFirst) {
+        if ($isUpgradeFrom02) {
             $this->followAdministrator($container->getByClass(EntityManager::class));
         }
     }
